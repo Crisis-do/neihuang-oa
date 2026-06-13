@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>内黄县新新置业 - 协同OA办公系统</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font:14px/1.6 'Microsoft YaHei','PingFang SC',sans-serif;display:flex;height:100vh;background:#f0f2f5}
+.sidebar{width:240px;background:#001529;color:#fff;overflow-y:auto;flex-shrink:0}
+.sidebar h2{text-align:center;padding:20px 10px;font-size:15px;border-bottom:1px solid rgba(255,255,255,.1);background:#002140}
+.menu-item{padding:12px 20px;cursor:pointer;transition:.2s;border-left:3px solid transparent;display:flex;align-items:center;gap:8px}
+.menu-item:hover,.menu-item.active{background:#1890ff;border-left-color:#69c0ff}
+.menu-group{padding:10px 20px 4px;font-size:11px;color:#ffffff66;text-transform:uppercase;letter-spacing:1px}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.header{background:#fff;padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.header h1{font-size:18px;color:#001529}
+.header-info{color:#666;font-size:13px}
+.content{flex:1;padding:20px;overflow-y:auto}
+.card{background:#fff;border-radius:6px;padding:20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h3{font-size:15px;color:#001529;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #f0f0f0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:20px}
+.stat-card{background:#fff;border-radius:6px;padding:20px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.stat-card .num{font-size:32px;font-weight:700}
+.stat-card .label{font-size:13px;color:#999;margin-top:4px}
+.stat-card:nth-child(1) .num{color:#1890ff}
+.stat-card:nth-child(2) .num{color:#52c41a}
+.stat-card:nth-child(3) .num{color:#faad14}
+.stat-card:nth-child(4) .num{color:#f5222d}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #f0f0f0;font-size:13px}
+th{background:#fafafa;font-weight:600;color:#333}
+.btn{padding:6px 16px;border:none;border-radius:4px;cursor:pointer;font-size:13px;transition:.2s}
+.btn-primary{background:#1890ff;color:#fff}
+.btn-primary:hover{background:#40a9ff}
+.btn-success{background:#52c41a;color:#fff}
+.btn-warning{background:#faad14;color:#fff}
+.btn-danger{background:#f5222d;color:#fff}
+.btn-sm{padding:3px 10px;font-size:12px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;margin-bottom:4px;font-size:13px;color:#333;font-weight:500}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:8px 12px;border:1px solid #d9d9d9;border-radius:4px;font-size:13px;font-family:inherit}
+.form-group textarea{resize:vertical;min-height:80px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px}
+.badge-pending{background:#fff7e6;color:#faad14}
+.badge-done{background:#f6ffed;color:#52c41a}
+.badge-reject{background:#fff2f0;color:#f5222d}
+.badge-process{background:#e6f7ff;color:#1890ff}
+.search-bar{display:flex;gap:10px;margin-bottom:16px}
+.search-bar input{flex:1;padding:8px 12px;border:1px solid #d9d9d9;border-radius:4px;font-size:13px}
+.tabs{display:flex;gap:0;margin-bottom:16px;border-bottom:2px solid #f0f0f0}
+.tab{padding:8px 20px;cursor:pointer;font-size:13px;color:#666;border-bottom:2px solid transparent;margin-bottom:-2px}
+.tab.active{color:#1890ff;border-bottom-color:#1890ff}
+.page{display:none}
+.page.active{display:block}
+.tree{padding-left:16px}
+.tree-node{margin:4px 0}
+.tree-node .name{font-weight:500;color:#1890ff;cursor:pointer}
+.tree-node .dept{display:block;color:#666;font-size:12px}
+.empty{text-align:center;padding:40px;color:#999;font-size:14px}
+.progress-bar{height:6px;background:#f0f0f0;border-radius:3px;margin-top:4px}
+.progress-bar .fill{height:100%;border-radius:3px;background:#1890ff}
+@media(max-width:768px){.sidebar{width:60px}.sidebar h2,.menu-item span,.menu-group{display:none}.form-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="sidebar">
+  <h2>🏢 新新置业OA</h2>
+  <div class="menu-item active" data-page="dashboard"><span>📊 工作台</span></div>
+  <div class="menu-group">组织人事管理</div>
+  <div class="menu-item" data-page="org-structure"><span>组织架构</span></div>
+  <div class="menu-item" data-page="employee"><span>员工信息</span></div>
+  <div class="menu-item" data-page="hr-flow"><span>人事流程</span></div>
+  <div class="menu-item" data-page="roles"><span>角色权限</span></div>
+  <div class="menu-group">智能流程审批</div>
+  <div class="menu-item" data-page="approval-general"><span>通用办公审批</span></div>
+  <div class="menu-item" data-page="approval-eng"><span>工程管理审批</span></div>
+  <div class="menu-item" data-page="approval-sales"><span>营销销售审批</span></div>
+  <div class="menu-item" data-page="approval-contract"><span>合同用章审批</span></div>
+  <div class="menu-group">公文与公告</div>
+  <div class="menu-item" data-page="doc-flow"><span>公文流转</span></div>
+  <div class="menu-item" data-page="notice"><span>公告通知</span></div>
+  <div class="menu-group">行政管理</div>
+  <div class="menu-item" data-page="supplies"><span>办公用品</span></div>
+  <div class="menu-item" data-page="assets"><span>固定资产</span></div>
+  <div class="menu-group">会议协同</div>
+  <div class="menu-item" data-page="meeting"><span>会议管理</span></div>
+  <div class="menu-group">任务协同</div>
+  <div class="menu-item" data-page="task"><span>任务管理</span></div>
+  <div class="menu-group">合同管理</div>
+  <div class="menu-item" data-page="contract"><span>合同全周期</span></div>
+  <div class="menu-group">印章管控</div>
+  <div class="menu-item" data-page="seal"><span>印章管理</span></div>
+</div>
+
+<div class="main">
+  <div class="header">
+    <h1>内黄县新新置业有限公司 协同OA办公系统</h1>
+    <div class="header-info">👤 管理员 | 2026年6月13日 周六</div>
+  </div>
+  <div class="content" id="content"></div>
+</div>
+
+<script>
+const Data = {
+  employees: [
+    {id:1,name:'张建国',dept:'管理层',pos:'总经理',phone:'13800001001',status:'在职',entryDate:'2018-03-01'},
+    {id:2,name:'李明远',dept:'行政部',pos:'行政经理',phone:'13800001002',status:'在职',entryDate:'2019-06-15'},
+    {id:3,name:'王工程师',dept:'工程部',pos:'总工程师',phone:'13800001003',status:'在职',entryDate:'2018-09-01'},
+    {id:4,name:'赵销售',dept:'营销部',pos:'营销总监',phone:'13800001004',status:'在职',entryDate:'2020-02-10'},
+    {id:5,name:'陈经理',dept:'财务部',pos:'财务经理',phone:'13800001005',status:'在职',entryDate:'2019-01-05'},
+    {id:6,name:'刘主管',dept:'物业部',pos:'物业主管',phone:'13800001006',status:'在职',entryDate:'2021-04-20'},
+    {id:7,name:'周文博',dept:'工程部',pos:'工程师',phone:'13800001007',status:'在职',entryDate:'2022-07-01'},
+    {id:8,name:'孙晓丽',dept:'行政部',pos:'行政专员',phone:'13800001008',status:'在职',entryDate:'2023-01-15'},
+  ],
+  approvals: [
+    {id:1,type:'请假申请',applicant:'孙晓丽',dept:'行政部',date:'2026-06-12',status:'待审批',desc:'年假3天'},
+    {id:2,type:'工程款拨付',applicant:'王工程师',dept:'工程部',date:'2026-06-11',status:'审批中',desc:'二期主体工程进度款 ￥850,000',amount:850000},
+    {id:3,type:'销售优惠',applicant:'赵销售',dept:'营销部',date:'2026-06-10',status:'已通过',desc:'3号楼301室 优惠3%'},
+    {id:4,type:'报销申请',applicant:'刘主管',dept:'物业部',date:'2026-06-09',status:'待审批',desc:'设备维修费 ￥2,800'},
+    {id:5,type:'合同用印',applicant:'李明远',dept:'行政部',date:'2026-06-08',status:'已通过',desc:'供应商合同盖章'},
+  ],
+  docs: [
+    {id:1,no:'新置发〔2026〕12号',title:'关于加强工程安全管理的通知',dept:'管理层',date:'2026-06-10',status:'已发布'},
+    {id:2,no:'新置发〔2026〕11号',title:'关于2026年第二季度销售指标的通知',dept:'营销部',date:'2026-06-05',status:'已发布'},
+    {id:3,no:'新置报〔2026〕05号',title:'关于云主机采购方案的请示',dept:'行政部',date:'2026-06-03',status:'审批中'},
+  ],
+  notices: [
+    {id:1,title:'端午节放假通知',dept:'行政部',date:'2026-06-08',read:45,total:52},
+    {id:2,title:'二期项目节点验收会议通知',dept:'工程部',date:'2026-06-07',read:38,total:40},
+  ],
+  meetings: [
+    {id:1,title:'二期工程进度协调会',room:'A301',date:'2026-06-15 09:00',host:'王工程师',attendees:12,status:'待召开'},
+    {id:2,title:'销售策略研讨会',room:'B102',date:'2026-06-14 14:00',host:'赵销售',attendees:8,status:'待召开'},
+    {id:3,title:'全员安全生产培训',room:'多功能厅',date:'2026-06-12 10:00',host:'张建国',attendees:52,status:'已结束'},
+  ],
+  tasks: [
+    {id:1,title:'完成二期主体工程验收',owner:'王工程师',deadline:'2026-06-20',progress:65,priority:'高'},
+    {id:2,title:'三号楼开盘方案制定',owner:'赵销售',deadline:'2026-06-18',progress:40,priority:'高'},
+    {id:3,title:'办公室搬迁物资盘点',owner:'李明远',deadline:'2026-06-25',progress:20,priority:'中'},
+    {id:4,title:'月度财务报表编制',owner:'陈经理',deadline:'2026-06-15',progress:85,priority:'高'},
+  ],
+  contracts: [
+    {id:'HT-2026-001',name:'二期主体工程合同',type:'工程合同',party:'河南省建工集团',amount:28500000,signDate:'2025-08-15',endDate:'2026-12-31',status:'履约中'},
+    {id:'HT-2026-002',name:'3号楼301室销售合同',type:'销售合同',party:'张伟',amount:1680000,signDate:'2026-05-20',endDate:'2026-06-20',status:'履约中'},
+    {id:'HT-2026-003',name:'物业保洁服务合同',type:'物业合同',party:'洁净物业管理公司',amount:360000,signDate:'2026-01-01',endDate:'2026-12-31',status:'履约中'},
+    {id:'HT-2026-004',name:'办公设备采购合同',type:'采购合同',party:'联想科技有限公司',amount:125000,signDate:'2026-04-10',endDate:'2026-05-10',status:'已完成'},
+  ],
+  seals: [
+    {id:1,name:'公司公章',type:'公章',keeper:'张建国',status:'正常',enabled:'2018-03-01'},
+    {id:2,name:'合同专用章',type:'专用章',keeper:'李明远',status:'正常',enabled:'2018-03-01'},
+    {id:3,name:'财务专用章',type:'专用章',keeper:'陈经理',status:'正常',enabled:'2018-03-01'},
+    {id:4,name:'法人章',type:'名章',keeper:'张建国',status:'正常',enabled:'2018-03-01'},
+  ],
+  supplies: [
+    {id:1,name:'A4打印纸',stock:120,unit:'箱',safeStock:50,price:85},
+    {id:2,name:'碳粉盒(HP)',stock:15,unit:'个',safeStock:10,price:320},
+    {id:3,name:'档案盒',stock:200,unit:'个',safeStock:50,price:8},
+    {id:4,name:'签字笔',stock:500,unit:'支',safeStock:100,price:3},
+  ],
+  assets: [
+    {id:'ZC-001',name:'联想台式电脑',model:'ThinkCentre M950t',dept:'行政部',user:'李明远',price:6500,buyDate:'2024-03-15',status:'使用中'},
+    {id:'ZC-002',name:'HP激光打印机',model:'LaserJet Pro M406',dept:'行政部',user:'共享',price:4200,buyDate:'2024-06-10',status:'使用中'},
+    {id:'ZC-003',name:'会议室投影仪',model:'Epson CB-X51',dept:'行政部',user:'共享',price:8500,buyDate:'2025-01-20',status:'使用中'},
+    {id:'ZC-004',name:'服务器',model:'Dell PowerEdge R750',dept:'行政部',user:'IT',price:68000,buyDate:'2026-04-01',status:'使用中'},
+  ]
+};
+
+function formatMoney(n){return '¥'+Number(n).toLocaleString('zh-CN')}
+function statusBadge(s){
+  const map={待审批:'badge-pending',审批中:'badge-process',已通过:'badge-done',已拒绝:'badge-reject',已发布:'badge-done',已完成:'badge-done',履约中:'badge-process',待召开:'badge-pending',已结束:'badge-done',高:'badge-reject',中:'badge-pending',低:'badge-done',正常:'badge-done',使用中:'badge-done'};
+  return `<span class="badge ${map[s]||'badge-pending'}">${s}</span>`;
+}
+
+const pages = {
+  dashboard(){
+    return `
+      <div class="stats">
+        <div class="stat-card"><div class="num">${Data.employees.length}</div><div class="label">在职员工</div></div>
+        <div class="stat-card"><div class="num">${Data.approvals.filter(a=>a.status==='待审批').length}</div><div class="label">待审批</div></div>
+        <div class="stat-card"><div class="num">${Data.tasks.length}</div><div class="label">进行中任务</div></div>
+        <div class="stat-card"><div class="num">${Data.contracts.filter(c=>c.status==='履约中').length}</div><div class="label">履约中合同</div></div>
+      </div>
+      <div class="card"><h3>📋 待办审批</h3><table>
+        <tr><th>类型</th><th>申请人</th><th>部门</th><th>日期</th><th>状态</th></tr>
+        ${Data.approvals.map(a=>`<tr><td>${a.type}</td><td>${a.applicant}</td><td>${a.dept}</td><td>${a.date}</td><td>${statusBadge(a.status)}</td></tr>`).join('')}
+      </table></div>
+      <div class="card"><h3>⏰ 近期会议</h3><table>
+        <tr><th>会议主题</th><th>地点</th><th>时间</th><th>主持人</th><th>状态</th></tr>
+        ${Data.meetings.map(m=>`<tr><td>${m.title}</td><td>${m.room}</td><td>${m.date}</td><td>${m.host}</td><td>${statusBadge(m.status)}</td></tr>`).join('')}
+      </table></div>
+      <div class="card"><h3>📌 任务进度</h3>
+        ${Data.tasks.map(t=>`
+          <div style="margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;font-size:13px"><span>${t.title} <span style="color:#999">(${t.owner})</span></span><span>${t.progress}%</span></div>
+            <div class="progress-bar"><div class="fill" style="width:${t.progress}%"></div></div>
+          </div>`).join('')}
+      </div>`;
+  },
+  'org-structure'(){
+    return `<div class="card"><h3>🏗️ 组织架构</h3><div class="tree">
+<div class="tree-node"><span class="name">📊 管理层</span><span class="dept">总经理：张建国</span></div>
+<div style="padding-left:20px">
+<div class="tree-node"><span class="name">🏢 行政部</span><span class="dept">经理：李明远 | 6人 | 下设：行政组、IT组、人事组</span></div>
+<div class="tree-node"><span class="name">🔧 工程部</span><span class="dept">总工程师：王工程师 | 15人 | 下设：土建组、安装组、质检组</span></div>
+<div class="tree-node"><span class="name">📈 营销部</span><span class="dept">总监：赵销售 | 12人 | 下设：销售组、策划组、客服组</span></div>
+<div class="tree-node"><span class="name">💰 财务部</span><span class="dept">经理：陈经理 | 5人 | 下设：会计组、出纳组</span></div>
+<div class="tree-node"><span class="name">🏘️ 物业部</span><span class="dept">主管：刘主管 | 20人 | 下设：安保组、保洁组、维修组</span></div>
+</div></div>
+<div class="card" style="margin-top:12px"><p style="color:#666;font-size:12px">✅ 支持可视化拖拽搭建组织架构<br>✅ 支持部门新增、调整、撤销、合并<br>✅ 人员调动实时同步至所有关联模块<br>✅ 支持树状展示，快速定位部门及人员</p></div></div>`;
+  },
+  employee(){
+    return `<div class="card"><h3>👥 员工信息管理</h3>
+    <div class="search-bar"><input placeholder="搜索员工姓名/部门/职位..." oninput="searchEmp(this.value)"><button class="btn btn-primary">+ 新增员工</button><button class="btn" style="background:#52c41a;color:#fff;margin-left:8px">📥 批量导入</button></div>
+    <table id="empTable"><tr><th>工号</th><th>姓名</th><th>部门</th><th>职位</th><th>电话</th><th>入职日期</th><th>状态</th><th>操作</th></tr>
+      ${Data.employees.map(e=>`<tr><td>${e.id}</td><td>${e.name}</td><td>${e.dept}</td><td>${e.pos}</td><td>${e.phone}</td><td>${e.entryDate}</td><td>${statusBadge(e.status)}</td><td><button class="btn btn-sm btn-primary">查看</button> <button class="btn btn-sm btn-warning">编辑</button></td></tr>`).join('')}
+    </table></div>`;
+  },
+  'hr-flow'(){
+    return `<div class="card"><h3>📝 人事流程管理</h3>
+    <div class="tabs"><div class="tab active">全部流程</div><div class="tab">入职申请</div><div class="tab">转正申请</div><div class="tab">离职申请</div><div class="tab">调岗申请</div></div>
+    <table><tr><th>流程类型</th><th>申请人</th><th>当前节点</th><th>发起日期</th><th>状态</th><th>操作</th></tr>
+      <tr><td>入职申请</td><td>新员工-待录入</td><td>行政部审批</td><td>2026-06-12</td><td>${statusBadge('审批中')}</td><td><button class="btn btn-sm btn-primary">处理</button></td></tr>
+      <tr><td>转正申请</td><td>孙晓丽</td><td>部门负责人审批</td><td>2026-06-10</td><td>${statusBadge('审批中')}</td><td><button class="btn btn-sm btn-primary">处理</button></td></tr>
+      <tr><td>调岗申请</td><td>周文博</td><td>已完成</td><td>2026-05-20</td><td>${statusBadge('已通过')}</td><td><button class="btn btn-sm">查看</button></td></tr>
+    </table></div>`;
+  },
+  roles(){
+    return `<div class="card"><h3>🔐 角色权限管控</h3>
+    <table><tr><th>角色名称</th><th>适用范围</th><th>功能权限</th><th>数据权限</th><th>操作</th></tr>
+      <tr><td>👤 超级管理员</td><td>管理层</td><td>全部模块</td><td>全公司数据</td><td><button class="btn btn-sm btn-primary">配置</button></td></tr>
+      <tr><td>👤 部门经理</td><td>各部门负责人</td><td>本部门相关模块</td><td>本部门数据</td><td><button class="btn btn-sm btn-primary">配置</button></td></tr>
+      <tr><td>👤 普通员工</td><td>全体基层员工</td><td>个人相关功能</td><td>个人数据</td><td><button class="btn btn-sm btn-primary">配置</button></td></tr>
+      <tr><td>👤 财务角色</td><td>财务部</td><td>财务管理、合同查看</td><td>财务相关数据</td><td><button class="btn btn-sm btn-primary">配置</button></td></tr>
+    </table>
+    <p style="margin-top:12px;color:#666;font-size:12px">✅ 功能权限（菜单、按钮、操作） + 数据权限（部门数据、个人数据）双重管控</p></div>`;
+  },
+  'approval-general'(){
+    return `<div class="card"><h3>📋 通用办公审批</h3>
+    <div style="margin-bottom:12px"><button class="btn btn-primary">+ 新建审批</button></div>
+    <div class="tabs"><div class="tab active">全部</div><div class="tab">请假</div><div class="tab">加班</div><div class="tab">出差</div><div class="tab">报销</div><div class="tab">物品领用</div></div>
+    <table><tr><th>编号</th><th>类型</th><th>申请人</th><th>部门</th><th>日期</th><th>金额</th><th>状态</th><th>操作</th></tr>
+      ${Data.approvals.map(a=>`<tr><td>AP-2026-00${a.id}</td><td>${a.type}</td><td>${a.applicant}</td><td>${a.dept}</td><td>${a.date}</td><td>${a.amount?formatMoney(a.amount):'-'}</td><td>${statusBadge(a.status)}</td><td>${a.status==='待审批'?'<button class="btn btn-sm btn-success">通过</button> <button class="btn btn-sm btn-danger">驳回</button>':'<button class="btn btn-sm">查看</button>'}</td></tr>`).join('')}
+    </table>
+    <p style="margin-top:12px;color:#666;font-size:12px">✅ 支持多级审批、会签、或签、驳回、撤回、转交、加签<br>✅ 审批节点条件分支：根据金额/类型自动跳转审批人</p></div>`;
+  },
+  'approval-eng'(){
+    return `<div class="card"><h3>🔧 工程管理审批</h3>
+    <div style="margin-bottom:12px"><button class="btn btn-primary">+ 新建工程审批</button></div>
+    <div class="tabs"><div class="tab active">全部</div><div class="tab">工程款拨付</div><div class="tab">进度款申请</div><div class="tab">工程变更</div><div class="tab">工程验收</div><div class="tab">材料进场</div><div class="tab">隐患整改</div></div>
+    <table><tr><th>编号</th><th>审批类型</th><th>项目名称</th><th>申请人</th><th>金额</th><th>日期</th><th>状态</th><th>操作</th></tr>
+      <tr><td>EG-2026-001</td><td>工程款拨付</td><td>二期主体工程</td><td>王工程师</td><td>${formatMoney(850000)}</td><td>2026-06-11</td><td>${statusBadge('审批中')}</td><td><button class="btn btn-sm btn-primary">处理</button></td></tr>
+      <tr><td>EG-2026-002</td><td>材料进场验收</td><td>二期主体工程</td><td>周文博</td><td>-</td><td>2026-06-10</td><td>${statusBadge('已通过')}</td><td><button class="btn btn-sm">查看</button></td></tr>
+      <tr><td>EG-2026-003</td><td>安全隐患整改</td><td>施工现场B区</td><td>王工程师</td><td>-</td><td>2026-06-09</td><td>${statusBadge('已通过')}</td><td><button class="btn btn-sm">查看</button></td></tr>
+    </table>
+    <p style="margin-top:12px;color:#666;font-size:12px">✅ 支持上传工程图纸、现场照片、验收报告等附件<br>✅ 审批记录自动关联对应项目档案</p></div>`;
+  },
+  'approval-sales'(){
+    return `<div class="card"><h3>📈 营销销售审批</h3>
+    <div style="margin-bottom:12px"><button class="btn btn-primary">+ 新建营销审批</button></div>
+    <div class="tabs"><div class="tab active">全部</div><div class="tab">优惠政策</div><div class="tab">价格调整</div><div class="tab">认购申请</div><div class="tab">合同更名</div><div class="tab">营销费用</div></div>
+    <table><tr><th>编号</th><th>审批类型</th><th>关联房源</th><th>申请人</th><th>日期</th><th>状态</th><th>操作</th></tr>
+      <tr><td>SA-2026-001</td><td>销售优惠审批</td><td>3号楼301室</td><td>赵销售</td><td>2026-06-10</td><td>${statusBadge('已通过')}</td><td><button class="btn btn-sm">查看</button></td></tr>
+      <tr><td>SA-2026-002</td><td>房源价格调整</td><td>5号楼整栋</td><td>赵销售</td><td>2026-06-08</td><td>${statusBadge('审批中')}</td><td><button class="btn btn-sm btn-primary">处理</button></td></tr>
+      <tr><td>SA-2026-003</td><td>营销活动方案</td><td>-</td><td>赵销售</td><td>2026-06-05</td><td>${statusBadge('已通过')}</td><td><button class="btn btn-sm">查看</button></td></tr>
+    </table>
+    <p style="margin-top:12px;color:#666;font-size:12px">✅ 支持关联房源信息、客户信息，审批数据同步至销售管理环节</p></div>`;
+  },
+  'approval-contract'(){
+    return `<div class="card"><h3>📝 合同用章审批</h3>
+    <div style="margin-bottom:12px"><button class="btn btn-primary">+ 新建审批</button></div>
+    <div class="tabs"><div class="tab active">全部</div><div class="tab">合同起草</div><div class="tab">用印申请</div><div class="tab">公章外带</div></div>
+    <table><tr><th>编号</th><th>审批类型</th><th>关联合同/印章</th><th>申请人</th><th>日期</th><th>状态</th><th>操作</th></tr>
+      <tr><td>CS-2026-001</td><td>合同用印</td><td>供应商合同 / 合同专用章</td><td>李明远</td><td>2026-06-08</td><td>${statusBadge('已通过')}</td><td><button class="btn btn-sm">查看</button></td></tr>
+      <tr><td>CS-2026-002</td><td>公章外带</td><td>公司公章 / 银行办理业务</td><td>陈经理</td><td>2026-06-12</td><td>${statusBadge('待审批')}</td><td><button class="btn btn-sm btn-success">通过</button> <button class="btn btn-sm btn-danger">驳回</button></td></tr>
+      <tr><td>CS-2026-003</td><td>合同起草审批</td><td>三期土方工程合同</td><td>王工程师</td><td>2026-06-11</td><td>${statusBadge('审批中')}</td><td><button class="btn btn-sm btn-primary">处理</button></td></tr>
+    </table>
+    <p style="margin-top:12px;color:#666;font-size:12px">✅ 审批通过后自动生成合同编号、用印编号，关联合同台账与印章台账</p></div>`;
+  },
+  'doc-flow'(){
+    return `<div class="card"><h3>📄 公文流转管理</h3>
+    <div style="margin-bottom:12px"><button class="btn btn-primary">+ 起草公文</button></div>
+    <div class="tabs"><div class="tab active">全部</div><div class="tab">红头文件</div><div class="tab">请示</div><div class="tab">报告</div><div class="tab">通知</div><div class="tab">通报</div></div>
+    <table><tr><th>文号</th><th>标题</th><th>发文部门</th><th>日期</th><th>状态</th><th>操作</th></tr>
+      ${Data.docs.map(d=>`<tr><td>${d.no}</td><td>${d.title}</td><td>${d.dept}</td><td>${d.date}</td><td>${statusBadge(d.status)}</td><td><button class="btn btn-sm btn-primary">查看</button> ${d.status==='审批中'?'<button class="btn btn-sm btn-success">签发</button>':''}</td></tr>`).join('')}
+    </table>
+    <p style="margin-top:12px;color:#666;font-size:12px">✅ 支持修改痕迹保留、版本对比<br>✅ 支持红头模板、文号规则自定义<br>✅ 发布后自动归档至公文档案库</p></div>`;
+  },
+  notice(){
+    return `<div class="card"><h3>📢 公告通知管理</h3>
+    <div style="margin-bottom:12px"><button class="btn btn-primary">+ 发布通知</button></div>
+    <table><tr><th>序号</th><th>标题</th><th>发布部门</th><th>日期</th><th>已读/总数</th><th>操作</th></tr>
+      ${Data.notices.map(n=>`<tr><td>${n.id}</td><td>${n.title}</td><td>${n.dept}</td><td>${n.date}</td><td>${n.read}/${n.total} (${Math.round(n.read/n.total*100)}%)</td><td><button class="btn btn-sm btn-primary">查看</button> <button class="btn btn-sm btn-warning">提醒未读</button></td></tr>`).join('')}
+    </table>
+    <p style="margin-top:12px;color:#666;font-size:12px">✅ 支持按部门/岗位/人员精准定向推送<br>✅ 已读未读统计，未读人员可二次提醒<br>✅ 支持撤回、修改、置顶操作</p></div>`;
+  },
+  supplies(){
+    return `<div class="card"><h3>📦 办公用品管理</h3>
+    <div style="margin-bottom:12px"><button class="btn btn-primary">+ 采购入库</button> <button class="btn btn-success">+ 领用申请</button> <button class="btn btn-warning">📊 库存盘点</button></div>
+    <table><tr><th>序号</th><th>物品名称</th><th>当前库存</th><th>单位</th><th>安全库存</th><th>单价</th><th>状态</th><th>操作</th></tr>
+      ${Data.supplies.map(s=>`<tr><td>${s.id}</td><td>${s.name}</td><td style="color:${s.stock<=s.safeStock?'#f5222d':'inherit'}">${s.stock}</td><td>${s.unit}</td><td>${s.safeStock}</td><td>${formatMoney(s.price)}</td><td>${s.stock<=s.safeStock?statusBadge('待审批'):statusBadge('正常')}</td><td><button class="btn btn-sm btn-primary">领用</button> <button class="btn btn-sm">入库</button></td></tr>`).join('')}
+    </table>
+    <p style="margin-top:12px;color:#666;font-size:12px">✅ 库存不足自动触发预警 | ✅ 自动生成出入库台账、领用统计报表</p></div>`;
+  },
+  assets(){
+    return `<div class="card"><h3>🏢 固定资产管理</h3>
+    <div style="margin-bottom:12px"><button class="btn btn-primary">+ 资产入库</button> <button class="btn btn-warning">📊 资产盘点</button></div>
+    <table><tr><th>资产编号</th><th>名称</th><th>规格型号</th><th>使用部门</th><th>使用人</th><th>采购金额</th><th>购入日期</th><th>状态</th><th>操作</th></tr>
+      ${Data.assets.map(a=>`<tr><td>${a.id}</td><td>${a.name}</td><td>${a.model}</td><td>${a.dept}</td><td>${a.user}</td><td>${formatMoney(a.price)}</td><td>${a.buyDate}</td><td>${statusBadge(a.status)}</td><td><button class="btn btn-sm btn-primary">详情</button> <button class="btn btn-sm btn-warning">调拨</button></td></tr>`).join('')}
+    </table>
+    <p style="margin-top:12px;color:#666;font-size:12px">✅ 支持资产调拨、维修、报废、盘点全流程 | ✅ 自动计算折旧、生成折旧报表</p></div>`;
+  },
+  meeting(){
+    return `<div class="card"><h3>📅 会议协同管理</h3>
+    <div style="margin-bottom:12px"><button class="btn btn-primary">+ 预约会议</button></div>
+    <div class="tabs"><div class="tab active">全部会议</div><div class="tab">我的会议</div><div class="tab">会议纪要</div><div class="tab">统计报表</div></div>
+    <h4 style="margin:12px 0 8px">近期会议</h4>
+    <table style="margin-bottom:16px"><tr><th>会议主题</th><th>地点</th><th>时间</th><th>主持人</th><th>参会人数</th><th>状态</th><th>操作</th></tr>
+      ${Data.meetings.map(m=>`<tr><td>${m.title}</td><td>${m.room}</td><td>${m.date}</td><td>${m.host}</td><td>${m.attendees}人</td><td>${statusBadge(m.status)}</td><td>${m.status==='已结束'?'<button class="btn btn-sm">纪要</button>':'<button class="btn btn-sm btn-primary">签到</button> <button class="btn btn-sm">取消</button>'}</td></tr>`).join('')}
+    </table>
+    <h4 style="margin:12px 0 8px">会议统计</h4>
+    <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stat-card"><div class="num" style="color:#1890ff">12</div><div class="label">本月会议次数</div></div>
+      <div class="stat-card"><div class="num" style="color:#52c41a">92%</div><div class="label">平均参会率</div></div>
+      <div class="stat-card"><div class="num" style="color:#faad14">85%</div><div class="label">任务完成率</div></div>
+    </div>
+    <p style="margin-top:12px;color:#666;font-size:12px">✅ 自动校验会议室与参会人员时间冲突 | ✅ 支持纪要模板、@分配任务 | ✅ 多渠道会议提醒</p></div>`;
+  },
+  task(){
+    return `<div class="card"><h3>✅ 任务协同管理</h3>
+    <div style="margin-bottom:12px"><button class="btn btn-primary">+ 新建任务</button></div>
+    <div class="tabs"><div class="tab active">全部任务</div><div class="tab">我的任务</div><div class="tab">我分配的</div><div class="tab">已逾期</div></div>
+    <table><tr><th>任务名称</th><th>负责人</th><th>截止日期</th><th>进度</th><th>优先级</th><th>操作</th></tr>
+      ${Data.tasks.map(t=>`<tr><td>${t.title}</td><td>${t.owner}</td><td>${t.deadline}</td><td><div style="display:flex;align-items:center;gap:8px"><div class="progress-bar" style="flex:1"><div class="fill" style="width:${t.progress}%"></div></div>${t.progress}%</div></td><td>${statusBadge(t.priority)}</td><td><button class="btn btn-sm btn-primary">汇报进度</button> <button class="btn btn-sm">验收</button></td></tr>`).join('')}
+    </table>
+    <p style="margin-top:12px;color:#666;font-size:12px">✅ 支持子任务拆解、附件上传 | ✅ 逾期自动标红预警 | ✅ 自动统计完成率、逾期率</p></div>`;
+  },
+  contract(){
+    return `<div class="card"><h3>📋 合同全生命周期管理</h3>
+    <div style="margin-bottom:12px"><button class="btn btn-primary">+ 新建合同</button></div>
+    <div class="tabs"><div class="tab active">全部</div><div class="tab">工程合同</div><div class="tab">销售合同</div><div class="tab">物业合同</div><div class="tab">采购合同</div><div class="tab">租赁合同</div><div class="tab">其他</div></div>
+    <table style="margin-bottom:16px"><tr><th>合同编号</th><th>合同名称</th><th>类型</th><th>对方单位</th><th>金额</th><th>签订日期</th><th>到期日期</th><th>状态</th><th>操作</th></tr>
+      ${Data.contracts.map(c=>`<tr><td>${c.id}</td><td>${c.name}</td><td>${c.type}</td><td>${c.party}</td><td>${formatMoney(c.amount)}</td><td>${c.signDate}</td><td>${c.endDate}</td><td>${statusBadge(c.status)}</td><td><button class="btn btn-sm btn-primary">详情</button> <button class="btn btn-sm">付款记录</button></td></tr>`).join('')}
+    </table>
+    <h4 style="margin:12px 0 8px">⚠️ 合同预警</h4>
+    <table><tr><th>预警类型</th><th>合同</th><th>预警内容</th><th>操作</th></tr>
+      <tr><td>${statusBadge('高')} 到期预警</td><td>3号楼301室销售合同</td><td>7天后到期，请及时处理</td><td><button class="btn btn-sm btn-warning">处理</button></td></tr>
+      <tr><td>${statusBadge('中')} 付款预警</td><td>二期主体工程合同</td><td>下一付款节点 2026-07-15</td><td><button class="btn btn-sm">查看</button></td></tr>
+    </table>
+    <p style="margin-top:12px;color:#666;font-size:12px">✅ 六大类合同分类管理 | ✅ 付款节点自动提醒 | ✅ 履约情况全程记录 | ✅ 到期/纠纷双重预警</p></div>`;
+  },
+  seal(){
+    return `<div class="card"><h3>🔏 印章管控</h3>
+    <div style="margin-bottom:12px"><button class="btn btn-primary">+ 新增印章</button> <button class="btn btn-success">+ 用印申请</button></div>
+    <div class="tabs"><div class="tab active">印章台账</div><div class="tab">用印记录</div><div class="tab">电子用印</div></div>
+    <h4 style="margin:12px 0 8px">印章台账</h4>
+    <table style="margin-bottom:16px"><tr><th>序号</th><th>印章名称</th><th>类型</th><th>保管人</th><th>启用日期</th><th>状态</th><th>操作</th></tr>
+      ${Data.seals.map(s=>`<tr><td>${s.id}</td><td>${s.name}</td><td>${s.type}</td><td>${s.keeper}</td><td>${s.enabled}</td><td>${statusBadge(s.status)}</td><td><button class="btn btn-sm btn-primary">用印</button> <button class="btn btn-sm">记录</button></td></tr>`).join('')}
+    </table>
+    <h4 style="margin:12px 0 8px">最近用印记录</h4>
+    <table><tr><th>时间</th><th>印章</th><th>事由</th><th>申请人</th><th>次数</th><th>状态</th></tr>
+      <tr><td>2026-06-12 14:30</td><td>合同专用章</td><td>供应商合同盖章</td><td>李明远</td><td>1</td><td>${statusBadge('已完成')}</td></tr>
+      <tr><td>2026-06-11 10:00</td><td>公司公章</td><td>工商变更文件</td><td>张建国</td><td>2</td><td>${statusBadge('已完成')}</td></tr>
+      <tr><td>2026-06-10 16:00</td><td>财务专用章</td><td>银行对账单</td><td>陈经理</td><td>1</td><td>${statusBadge('已完成')}</td></tr>
+    </table>
+    <p style="margin-top:12px;color:#666;font-size:12px">✅ 电子印章与实体印章具有同等法律效力 | ✅ 用印全流程留痕、可追溯</p></div>`;
+  }
+};
+
+function render(page){
+  document.querySelectorAll('.menu-item').forEach(m=>m.classList.remove('active'));
+  const menu = document.querySelector(`[data-page="${page}"]`);
+  if(menu) menu.classList.add('active');
+  document.getElementById('content').innerHTML = pages[page] ? pages[page]() : pages.dashboard();
+}
+
+document.querySelectorAll('.menu-item').forEach(item=>{
+  item.addEventListener('click',()=>render(item.dataset.page));
+});
+
+render('dashboard');
+
+window.searchEmp = function(q){
+  const rows = document.querySelectorAll('#empTable tr');
+  rows.forEach((r,i)=>{ if(i===0) return; const t=r.textContent.toLowerCase(); r.style.display=t.includes(q.toLowerCase())?'':'none'; });
+};
+</script>
+</body>
+</html>
